@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>25 Questões Difíceis – Seguridade Social (V/F)</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent:#111827;
+    --correct:#16a34a;
+    --wrong:#dc2626;
+    --border:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(180deg,var(--bg),#e0e7ff);
+    color:var(--accent);
+  }
+  header{
+    text-align:center;
+    padding:18px 12px 8px;
+  }
+  header h1{
+    margin:0;
+    font-size:1.25rem;
+  }
+  header p{
+    margin:6px 0 0;
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+  .container{
+    max-width:980px;
+    margin:16px auto 72px;
+    padding:0 12px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:14px 14px 12px;
+    margin-bottom:10px;
+    box-shadow:0 4px 14px rgba(15,23,42,0.06);
+    display:flex;
+    gap:10px;
+  }
+  .qnum{
+    flex-shrink:0;
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:#e5e7f5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:#374151;
+  }
+  .qbody{flex:1;}
+  .statement{
+    margin:0 0 10px;
+    font-size:0.98rem;
+    line-height:1.45;
+  }
+  .tag-level{
+    display:inline-block;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding:2px 6px;
+    border-radius:999px;
+    background:#eef2ff;
+    color:#4f46e5;
+    margin-left:6px;
+    vertical-align:middle;
+  }
+  .choices{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .btn{
+    padding:8px 14px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:#ffffff;
+    color:var(--accent);
+    font-weight:600;
+    font-size:0.9rem;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .btn:hover:not(:disabled){
+    box-shadow:0 3px 10px rgba(15,23,42,0.12);
+    transform:translateY(-1px);
+  }
+  .btn:disabled{
+    cursor:default;
+    opacity:.95;
+  }
+  .feedback{
+    margin-top:8px;
+    font-weight:700;
+    font-size:0.9rem;
+  }
+  .explain{
+    margin-top:8px;
+    padding:10px;
+    border-radius:10px;
+    background:#f9fafb;
+    border:1px solid rgba(15,23,42,0.04);
+    font-size:0.9rem;
+    line-height:1.5;
+  }
+  .source{
+    margin-top:6px;
+    font-size:0.82rem;
+    color:var(--muted);
+    font-style:italic;
+  }
+  .controls{
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    background:rgba(255,255,255,0.96);
+    border-radius:12px;
+    box-shadow:0 8px 24px rgba(15,23,42,0.22);
+    padding:8px;
+    z-index:10;
+  }
+  .controls button{
+    border:none;
+    background:#111827;
+    color:#f9fafb;
+    padding:8px 10px;
+    border-radius:8px;
+    font-size:0.86rem;
+    cursor:pointer;
+  }
+  @media (max-width:640px){
+    .card{padding:12px 10px;}
+    .statement{font-size:0.92rem;}
+    .btn{flex:1;justify-content:center;display:flex;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>25 Questões Difíceis – Seguridade Social (V/F)</h1>
+  <p>Base: “Seguridade Social completo.pdf” (CF/88, LOAS, SUS, previdência, decisões STF, princípios).</p>
+</header>
+
+<div class="container" id="container"></div>
+
+<div class="controls">
+  <button id="revealAll">Mostrar todas as respostas</button>
+</div>
+
+<script>
+const fonteBase = "Seguridade Social completo.pdf";
+
+const questions = [
+  {
+    id:1,
+    level:"difícil",
+    statement:"A universalidade da cobertura e a universalidade do atendimento, tal como delineadas na CF/88 e no material, significam que a seguridade social deve proteger todos os riscos sociais relevantes (universalidade objetiva), mas não necessariamente alcançar todas as pessoas em todos os seus ramos (universalidade subjetiva), pois, por exemplo, a previdência mantém um núcleo contributivo que exclui os não segurados obrigatórios.",
+    answer:true,
+    explanation:"O material diferencia universalidade objetiva (amplitude dos riscos protegidos) e subjetiva (amplitude das pessoas cobertas). A CF/88 desenha a seguridade como um sistema amplo, mas não absolutamente ilimitado: a previdência permanece contributiva, de modo que quem nunca se filiou ao RGPS ou RPPS não terá, em regra, direito a aposentadoria previdenciária, embora possa ser alcançado pela saúde (SUS) e pela assistência (LOAS/BPC). A universalidade, portanto, convive com recortes institucionais como o caráter contributivo da previdência.",
+    source:fonteBase+" – seção sobre princípios, universalidade da cobertura e do atendimento (universalidade objetiva/subjetiva)."
+  },
+  {
+    id:2,
+    level:"difícil",
+    statement:"O princípio da seletividade na prestação dos benefícios, em conjunto com a ideia de reserva do possível apresentada no material, autoriza que o legislador exclua riscos sociais relevantes da proteção sem qualquer justificativa, bastando alegar limitação orçamentária.",
+    answer:false,
+    explanation:"A seletividade permite priorizar riscos sociais e benefícios, mas não transforma o legislador em dono absoluto da agenda social. A CF/88 estabelece objetivos materiais (art. 194, art. 203, art. 201) e direitos fundamentais que funcionam como limites. A reserva do possível não é carta branca para negar prestações de maneira arbitrária: o STF tem afirmado que ela deve dialogar com o mínimo existencial e com a demonstração concreta de impossibilidade, não bastando alegação genérica de falta de recursos.",
+    source:fonteBase+" – discussão sobre seletividade, distributividade e reserva do possível na seguridade."
+  },
+  {
+    id:3,
+    level:"difícil",
+    statement:"A equidade na forma de participação no custeio, enquanto objetivo da seguridade social, é incompatível com a adoção de alíquotas progressivas sobre a contribuição dos trabalhadores e empregadores, pois fere o princípio da igualdade formal ao tratar de modo desigual quem se encontra em situações econômicas distintas.",
+    answer:false,
+    explanation:"O material justamente usa a ideia de progressividade como exemplo de equidade. Equidade significa tratar desigualmente os desiguais, na medida de suas desigualdades, o que, em matéria de custeio, implica exigir maior contribuição de quem tem maior capacidade contributiva. A igualdade meramente formal (mesma alíquota para todos) pode ser materialmente injusta, razão pela qual a CF/88 e o desenho do financiamento da seguridade admitem e até incentivam a progressividade.",
+    source:fonteBase+" – parte sobre equidade no custeio e exemplos de alíquotas progressivas."
+  },
+  {
+    id:4,
+    level:"difícil",
+    statement:"De acordo com o material, a irredutibilidade do valor dos benefícios é princípio dirigido apenas à vedação de redução do valor nominal dos benefícios previdenciários, não abrangendo a preservação do seu valor real, que é tratada em dispositivo diverso da CF/88.",
+    answer:true,
+    explanation:"A irredutibilidade, como objetivo da seguridade, está ligada à proibição de redução nominal do valor dos benefícios. A preservação do valor real é tratada em regra específica do art. 201, §4º, que exige reajustes periódicos para manter o poder de compra. O material ressalta essa distinção: irredutibilidade nominal (princípio geral da seguridade) versus preservação do valor real (regra de reajuste previdenciário, hoje ligada ao INPC).",
+    source:fonteBase+" – explicação sobre irredutibilidade e reajuste dos benefícios (previdência)."
+  },
+  {
+    id:5,
+    level:"difícil",
+    statement:"A assistência social, na forma como é trabalhada no material, é prestação não contributiva, mas isso não impede que determinados benefícios assistenciais, como o BPC, sejam desenhados com critérios restritivos de renda e composição familiar, de forma a operar como mecanismo de focalização distributiva.",
+    answer:true,
+    explanation:"O art. 203 da CF afirma que a assistência social é prestada a quem dela necessitar, independentemente de contribuição à seguridade. Isso não significa ausência de critérios. O BPC, por exemplo, exige idade mínima (65+ ou deficiência) e renda per capita familiar reduzida (critério de 1/4 do salário mínimo, ainda que flexibilizado na jurisprudência). O material mostra como a LOAS e o decreto regulamentar usam recortes de renda e composição familiar para focalizar recursos em situações de maior vulnerabilidade, compatibilizando assistência universal em tese com medidas de seletividade e distributividade.",
+    source:fonteBase+" – seção sobre LOAS, BPC, renda per capita e composição familiar."
+  },
+  {
+    id:6,
+    level:"difícil",
+    statement:"Segundo o material, a decisão do STF que admite o acesso de estrangeiros residentes ao BPC, desde que preenchidos os requisitos da LOAS, representa uma leitura ampliativa da expressão 'brasileiros e estrangeiros residentes no País' constante da Constituição, e não depende de prévia alteração do texto legal infraconstitucional.",
+    answer:true,
+    explanation:"O material cita o RE 587970 (tema com repercussão geral), em que o STF reconhece o direito de estrangeiros residentes ao BPC, desde que preencham os requisitos legais (idade, deficiência, renda). Essa decisão faz leitura constitucional da assistência (art. 203, V) em conjunto com dispositivos que mencionam residentes, sem exigir alteração prévia da LOAS. Trata-se de interpretação conforme a Constituição – o Judiciário não cria benefício novo, mas alinha a lei ao texto constitucional.",
+    source:fonteBase+" – discussão sobre estrangeiro residente e BPC, RE 587970."
+  },
+  {
+    id:7,
+    level:"difícil",
+    statement:"No regime jurídico descrito no material, a vedação de filiação ao RGPS na qualidade de segurado facultativo para quem já participa de um RPPS não impede que esse mesmo servidor venha a se tornar segurado obrigatório do RGPS se passar a exercer atividade remunerada na iniciativa privada.",
+    answer:true,
+    explanation:"Os slides sobre previdência explicam que não é possível filiação facultativa ao RGPS de quem já está vinculado a RPPS, sob pena de duplicar proteção básica com base na mesma fonte de financiamento. Por outro lado, se esse servidor passa a exercer atividade privada remunerada (ex.: professor universitário em regime estatutário que abre consultório particular), nesse segundo vínculo ele torna-se segurado obrigatório do RGPS. Assim, a vedação é para a filiação meramente facultativa, não para a filiação obrigatória decorrente de nova atividade.",
+    source:fonteBase+" – parte sobre segurados do INSS, RPPS x RGPS e impossibilidade de filiação facultativa do servidor estatutário."
+  },
+  {
+    id:8,
+    level:"difícil",
+    statement:"O material aponta que a criação do regime de previdência complementar dos servidores públicos, na modalidade de contribuição definida, visa limitar o valor dos benefícios do RPPS ao teto do RGPS, de modo que a complementação acima desse teto é transferida ao regime complementar por adesão facultativa do servidor.",
+    answer:true,
+    explanation:"Nos tópicos sobre previdência dos servidores, o material destaca que, após reformas, a CF/88 passou a prever que o RPPS pode assegurar apenas benefícios até o teto do RGPS, ficando o valor excedente condicionado à adesão a regime de previdência complementar, estruturado na modalidade de contribuição definida. A adesão ao regime complementar é facultativa, mas a limitação do benefício do regime próprio torna economicamente relevante esse novo arranjo.",
+    source:fonteBase+" – seção sobre previdência complementar dos servidores, teto do RGPS e contribuição definida."
+  },
+  {
+    id:9,
+    level:"difícil",
+    statement:"Em relação ao SUS, o material mostra que a vedação à destinação de recursos públicos a instituições privadas com fins lucrativos é absoluta, não admitindo sequer hipóteses de contratação de serviços por licitação sob a forma de compra de leitos ou procedimentos.",
+    answer:false,
+    explanation:"A CF/88 veda subvenções e auxílios diretos a instituições com fins lucrativos, mas admite a participação complementar da iniciativa privada por meio de contratos ou convênios para execução de ações de saúde. O material deixa claro que entidades privadas podem ser contratadas para prestar serviços ao SUS, sobretudo quando a rede pública é insuficiente, respeitados os requisitos constitucionais (com preferência para entidades filantrópicas e sem fins lucrativos). O que se veda é a destinação de recursos públicos como subvenção típica ao lucro privado.",
+    source:fonteBase+" – parte sobre participação da iniciativa privada no SUS e art. 199 CF/88."
+  },
+  {
+    id:10,
+    level:"difícil",
+    statement:"A decisão do STF que declarou inconstitucional a cobrança de diferença para internação em acomodação superior ou para atendimento por médico específico no âmbito do SUS baseia-se na leitura de que tal prática afronta a diretriz da igualdade de acesso, ainda que o usuário deseje complementar com recursos próprios.",
+    answer:true,
+    explanation:"O material comenta o RE 581488, em que o STF entendeu que a possibilidade de 'upgrade' de leito ou de atendimento mediante pagamento cria um sistema híbrido dentro do SUS, ferindo o princípio da igualdade de acesso e a lógica de sistema público universal. A tese veda a lógica de 'duas portas' no interior da rede pública, mesmo que o usuário esteja disposto a pagar a diferença, porque isso distorce a priorização por critérios clínicos e não por capacidade econômica.",
+    source:fonteBase+" – seção de casos práticos sobre SUS, RE 581488 (diferença de classes)."
+  },
+  {
+    id:11,
+    level:"difícil",
+    statement:"No tratamento da judicialização da saúde, o material indica que o STF, ao fixar critérios de competência e ressarcimento em casos de medicamentos não incorporados ao SUS mas registrados na Anvisa, acaba reconhecendo que União, Estados e Municípios podem ser chamados solidariamente, embora eleja parâmetros financeiros para definir quem julga e quem paga em maior proporção.",
+    answer:true,
+    explanation:"Ao analisar o RE 1366243 (Tema 1234), o material mostra que o STF parte da solidariedade dos entes na prestação da saúde, mas cria balizas: quando o custo anual do medicamento é muito alto, a competência tende à Justiça Federal; quando é intermediário, permanece na Justiça Estadual, com percentuais de ressarcimento pela União (65% ou 80%, em remédios oncológicos). Assim, reconhece-se a solidariedade, mas operacionalizada por critérios de custo e competência, para evitar desorganização ao distribuir responsabilidades.",
+    source:fonteBase+" – discussão sobre RE 1366243, custos anuais, competência e ressarcimento pela União."
+  },
+  {
+    id:12,
+    level:"difícil",
+    statement:"O seguro-desemprego, embora listado tradicionalmente como benefício previdenciário em muitas provas, é tratado no material como benefício tipicamente previdenciário, gerido pelo INSS e financiado exclusivamente pelas contribuições ao RGPS.",
+    answer:false,
+    explanation:"O material é explícito ao corrigir essa pegadinha: o seguro-desemprego não é benefício previdenciário típico, não integra o rol de prestações do RGPS e não é gerido pelo INSS. Ele é um benefício de natureza trabalhista, gerido pelo Ministério do Trabalho (com exceções pontuais, como pescador artesanal), financiado em grande medida por contribuições sociais específicas (FAT). Essa é uma questão clássica de prova que cai como 'pegadinha conceitual'.",
+    source:fonteBase+" – trecho sobre seguro-desemprego e sua não inclusão entre benefícios previdenciários."
+  },
+  {
+    id:13,
+    level:"difícil",
+    statement:"De acordo com o material, a composição familiar para fins de BPC não decorre apenas da LOAS, mas também de decreto regulamentar, que amplia e especifica quais membros sob o mesmo teto são considerados no cálculo da renda per capita, o que é relevante para questões de prova que apontem lista incompleta ou restritiva.",
+    answer:true,
+    explanation:"O material destaca que a LOAS traz a estrutura geral do BPC, mas a definição de família para cálculo da renda per capita está detalhada em decreto (como o Decreto 6.214/2007), que inclui cônjuge ou companheiro, pais, madrasta/padrasto, irmãos solteiros, filhos e enteados solteiros e menores tutelados, desde que vivam sob o mesmo teto. Provas costumam trazer enunciados que restringem esse conceito (por exemplo, excluindo enteados), o que contraria a regulamentação analisada no arquivo.",
+    source:fonteBase+" – seção sobre BPC, família e Decreto 6.214/2007."
+  },
+  {
+    id:14,
+    level:"difícil",
+    statement:"O material indica que a criação do INPS, em 1966, durante o regime militar, aproximou o sistema brasileiro de previdência de um modelo mais centralizado e contributivo, mas não significou ainda a configuração da seguridade social tripartite, que só se consolidaria com a CF/88.",
+    answer:true,
+    explanation:"Nos slides de histórico, o INPS é apontado como marco de centralização (unificação de institutos) e de consolidação de um modelo fortemente contributivo-laboral, limitado em termos de proteção assistencial e de saúde universal. A ideia de seguridade social – integrando saúde, previdência e assistência em um sistema único – aparece apenas com a CF/88. Assim, o INPS é uma etapa anterior e distinta do modelo de seguridade.",
+    source:fonteBase+" – parte histórica: criação do INPS e transição até a CF/88."
+  },
+  {
+    id:15,
+    level:"difícil",
+    statement:"Segundo o material, a gestão quadripartite da seguridade social, prevista na CF/88, exige participação de trabalhadores, empregadores, aposentados e governo em órgãos colegiados, mas não impede que, em arranjos específicos de gestão do SUS ou da assistência, exista presença ampliada de outros segmentos da sociedade civil, desde que não se suprima aquele núcleo mínimo.",
+    answer:true,
+    explanation:"A CF, no art. 194, fala em gestão quadripartite 'nos órgãos colegiados' da seguridade social. O material destaca isso como objetivo estruturante, mas também mostra, no SUS e na assistência, que conselhos e conferências podem incluir outros segmentos (usuários, profissionais, entidades), sem descaracterizar a quadripartição, desde que os quatro grupos básicos estejam representados. A pegadinha em prova costuma ser transformar a quadripartição em composição exclusiva, o que não é afirmado no texto.",
+    source:fonteBase+" – trecho sobre gestão quadripartite e conselhos da seguridade (especialmente SUS e SUAS)."
+  },
+  {
+    id:16,
+    level:"difícil",
+    statement:"O material aponta que a diversidade da base de financiamento da seguridade social é importante não apenas para diluir riscos econômicos, mas também para reforçar o caráter solidário do sistema, à medida que receitas de naturezas diversas (folha, faturamento, lucro, concursos de prognósticos) podem ser utilizadas para custear prestações que não exigem contribuição direta do beneficiário, como na assistência social.",
+    answer:true,
+    explanation:"Ao comentar a diversidade de fontes (folha salarial, faturamento, lucro, importações, loterias, etc.), o material explica que essa pluralidade reduz a vulnerabilidade fiscal e permite financiar prestações universais ou assistenciais que não geram contribuição direta do beneficiário (como SUS e BPC). Isso reforça o traço solidário do sistema: quem contribui via tributos e contribuições não necessariamente recebe na mesma proporção, mas ajuda a sustentar um piso civilizatório para todos.",
+    source:fonteBase+" – seção sobre financiamento da seguridade (art.195) e princípios de diversidade da base e solidariedade."
+  },
+  {
+    id:17,
+    level:"difícil",
+    statement:"Ainda que a saúde seja direito de todos e dever do Estado, o material destaca que a Constituição admite o exercício de atividades privadas de assistência à saúde em caráter suplementar, o que faz com que o sistema brasileiro não seja um modelo puro de sistema nacional de saúde exclusivamente público, mas um arranjo misto com setor privado regulado.",
+    answer:true,
+    explanation:"O art. 196 consagra o SUS como sistema universal, mas o art. 199 admite a participação da iniciativa privada em saúde, inclusive pela existência de planos e seguros privados (regulados pela ANS). O material reforça que, por isso, o Brasil não adota um modelo 'puro' de serviço público monopolista, e sim um sistema público universal com presença relevante de setor privado, tanto complementar (contratado pelo SUS) quanto suplementar (planos privados).",
+    source:fonteBase+" – trechos sobre SUS, saúde suplementar, criação da ANS e art. 199 CF/88."
+  },
+  {
+    id:18,
+    level:"difícil",
+    statement:"O material indica que, embora a assistência social independe de contribuição, o financiamento de suas ações, inclusive do BPC, decorre do orçamento da seguridade social e de outras fontes, o que significa que, na prática, benefícios assistenciais também são sustentados, indiretamente, pelas contribuições de seguridade.",
+    answer:true,
+    explanation:"Art. 204 prevê que as ações de assistência serão financiadas com recursos do orçamento da seguridade social, 'além de outras fontes'. O orçamento da seguridade, por sua vez, é alimentado por contribuições sobre folha, faturamento, lucro, importações, concursos de prognósticos etc. Logo, mesmo sem exigir contribuição prévia do beneficiário, as prestações assistenciais são sustentadas por contribuições e tributos arrecadados junto a toda sociedade. O material usa isso para ilustrar o caráter solidário da seguridade.",
+    source:fonteBase+" – seção sobre financiamento da assistência social e orçamento da seguridade (art.204)."
+  },
+  {
+    id:19,
+    level:"difícil",
+    statement:"Quanto à previdência, o material ressalta que o caráter contributivo e a exigência de equilíbrio financeiro e atuarial significam que o legislador pode, inclusive para preservar o sistema, alterar requisitos de idade e tempo de contribuição, afetando expectativas futuras, sem que isso seja considerado violação automática de direito adquirido para quem ainda não preencheu as condições para o benefício.",
+    answer:true,
+    explanation:"O arquivo menciona as reformas da previdência e a ideia de equilíbrio financeiro e atuarial do art.201 como fundamentos para alterações de regras. A jurisprudência consolidou que não há direito adquirido a regime jurídico previdenciário, apenas ao benefício quando já preenchidos todos os requisitos legais. Até esse momento, o legislador pode mudar idade, tempo de contribuição, forma de cálculo etc., afetando meras expectativas. É uma pegadinha clássica: confundir direito adquirido com expectativa de direito.",
+    source:fonteBase+" – trechos sobre reformas previdenciárias e equilíbrio financeiro e atuarial do RGPS."
+  },
+  {
+    id:20,
+    level:"difícil",
+    statement:"Em relação aos povos indígenas, o material mostra que a Política Nacional de Atenção à Saúde dos Povos Indígenas (PNASPI) integra o SUS e é implementada por normas infralegais (decretos e portarias), o que revela que a proteção diferenciada a esses grupos não rompe com a lógica de sistema único, mas configura modalidade específica dentro do próprio SUS.",
+    answer:true,
+    explanation:"O arquivo cita a PNASPI, regulamentada por decreto e portarias do Ministério da Saúde, como política de saúde indígena integrante do SUS, com distritos sanitários especiais e organização peculiar. Trata-se de diferenciação interna, e não de um sistema paralelo. Assim, a proteção diferenciada reforça a capacidade do SUS de adaptar-se a realidades socioculturais diversas sem abandonar sua unidade estrutural.",
+    source:fonteBase+" – seção sobre PNASPI, Decreto 3.156/1999 e Portaria MS 254/2002."
+  },
+  {
+    id:21,
+    level:"difícil",
+    statement:"Embora a LOAS trate de benefícios eventuais como provisões suplementares e provisórias, o material indica que sua concessão não está vinculada necessariamente a situações excepcionais como nascimento, morte ou calamidade pública, podendo servir também como mecanismo permanente de complementação de renda, à semelhança do BPC.",
+    answer:false,
+    explanation:"Os benefícios eventuais são definidos na LOAS como provisões suplementares e provisórias prestadas em razão de nascimento, morte, situações de vulnerabilidade temporária ou calamidade pública. O material reforça seu caráter temporário, emergencial, e não como benefício continuado ou mecanismo permanente de complemento de renda – esse papel é desempenhado pelo BPC. Transformar benefício eventual em renda permanente descaracterizaria sua natureza jurídica.",
+    source:fonteBase+" – parte sobre benefícios eventuais (LOAS, art.22) e sua natureza suplementar e provisória."
+  },
+  {
+    id:22,
+    level:"difícil",
+    statement:"No desenho constitucional exposto no material, a proteção à maternidade aparece tanto no âmbito da seguridade (assistência e previdência) quanto da saúde, o que explica a existência de prestações de natureza assistencial, previdenciária e sanitária vinculadas à gestação e ao parto.",
+    answer:true,
+    explanation:"O arquivo lembra que a proteção à maternidade é objetivo da previdência (art.201, II), da assistência (art.203, I) e da saúde (como parte da atenção integral à saúde da mulher no SUS). Isso fundamenta a existência de benefícios previdenciários (salário-maternidade), de ações de assistência (apoio a gestantes em vulnerabilidade) e de serviços de saúde (pré-natal, parto, puerpério). A compreensão desse triplo enquadramento é importante para não reduzir a maternidade apenas a benefício previdenciário.",
+    source:fonteBase+" – trechos sobre art.201, art.203 e objetivos do SUS no cuidado à maternidade."
+  },
+  {
+    id:23,
+    level:"difícil",
+    statement:"O material indica que o regime de previdência complementar, embora facultativo, é submetido a forte regulação pública (leis complementares e atuação de órgãos reguladores), o que impede que seus planos sejam livremente estruturados em modalidades diversas como benefício definido ou contribuição definida, cabendo ao legislador fixar o modelo para servidores públicos e para o regime geral.",
+    answer:true,
+    explanation:"Os slides destacam as Leis Complementares 108 e 109 e a regulação estatal da previdência complementar. Para servidores públicos, a CF/88 determina que o regime complementar será sempre na modalidade contribuição definida. Para o regime geral, a legislação também impõe balizas rigorosas. Assim, os planos não são livros em branco para o mercado; há imposições constitucionais e legais sobre o tipo de benefício e a forma de custeio, especialmente no segmento de servidores.",
+    source:fonteBase+" – seção sobre previdência complementar, LC 108/01, LC 109/01 e art.40 §15."
+  },
+  {
+    id:24,
+    level:"difícil",
+    statement:"A partir do que expõe o material, é correto afirmar que a CF/88 concebe a seguridade social como um sistema protetivo que não se limita à clássica lógica bismarckiana, pois combina traços contributivos (previdência) com traços típicos de modelos beveridgianos (saúde universal e assistência social), gerando uma arquitetura híbrida.",
+    answer:true,
+    explanation:"O texto mostra como a CF/88 rompe com o modelo estritamente contributivo-laboral da ordem anterior, ao incluir saúde universal e assistência não contributiva. Ao mesmo tempo, preserva um núcleo de previdência contributiva, com forte vínculo trabalho-contribuição. Essa mescla aproxima a seguridade brasileira de um modelo híbrido: nem puramente bismarckiano (ligado apenas ao trabalho), nem puramente beveridgiano (financiado só por impostos com benefícios universais), mas um arranjo misto.",
+    source:fonteBase+" – parte inicial sobre a passagem do modelo laboral-contributivo ao modelo de seguridade social na CF/88."
+  },
+  {
+    id:25,
+    level:"difícil",
+    statement:"Segundo a exposição do material, a vinculação da previdência ao equilíbrio financeiro e atuarial afasta qualquer possibilidade de solidariedade intergeracional, devendo cada geração financiar apenas as próprias aposentadorias, sem redistribuição entre coortes.",
+    answer:false,
+    explanation:"O equilíbrio financeiro e atuarial busca sustentabilidade, mas não elimina a solidariedade intergeracional. Em regimes de repartição, como o RGPS, as contribuições dos ativos financiam os benefícios dos atuais inativos – isso é solidariedade entre gerações. O que o material destaca é que reformas paramétricas (idade, tempo de contribuição, cálculo) são justificadas pela necessidade de manter essa solidariedade viável. Assim, equilíbrio não é antônimo de solidariedade; é condição para que ela se mantenha ao longo do tempo.",
+    source:fonteBase+" – discussão sobre equilíbrio atuarial, repartição simples e solidariedade intergeracional na previdência."
+  }
+];
+
+// Renderização e lógica
+const container = document.getElementById('container');
+
+function createCard(q){
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const num = document.createElement('div');
+  num.className = 'qnum';
+  num.textContent = q.id;
+
+  const body = document.createElement('div');
+  body.className = 'qbody';
+
+  const stmt = document.createElement('p');
+  stmt.className = 'statement';
+  stmt.innerHTML = q.statement + ' <span class="tag-level">'+q.level+'</span>';
+
+  const choices = document.createElement('div');
+  choices.className = 'choices';
+
+  const btnV = document.createElement('button');
+  btnV.className = 'btn';
+  btnV.textContent = 'Verdadeiro';
+
+  const btnF = document.createElement('button');
+  btnF.className = 'btn';
+  btnF.textContent = 'Falso';
+
+  const feedback = document.createElement('div');
+  feedback.className = 'feedback';
+  feedback.style.display = 'none';
+
+  const explain = document.createElement('div');
+  explain.className = 'explain';
+  explain.style.display = 'none';
+
+  const source = document.createElement('div');
+  source.className = 'source';
+  source.style.display = 'none';
+  source.textContent = 'Fonte: ' + q.source;
+
+  function handleClick(isV){
+    btnV.disabled = true;
+    btnF.disabled = true;
+
+    const correct = q.answer ? 'V' : 'F';
+    const chosen  = isV ? 'V' : 'F';
+    const isCorrect = (correct === chosen);
+
+    if(isCorrect){
+      const btn = isV ? btnV : btnF;
+      btn.style.background = 'linear-gradient(180deg,#ecfdf5,#bbf7d0)';
+      btn.style.borderColor = 'rgba(22,163,74,0.35)';
+      btn.style.color = '#064e3b';
+    }else{
+      const btn = isV ? btnV : btnF;
+      btn.style.background = 'linear-gradient(180deg,#fef2f2,#fecaca)';
+      btn.style.borderColor = 'rgba(220,38,38,0.4)';
+      btn.style.color = '#7f1d1d';
+      // destacar também o correto
+      if(correct === 'V'){
+        btnV.style.background = 'linear-gradient(180deg,#ecfdf5,#bbf7d0)';
+        btnV.style.borderColor = 'rgba(22,163,74,0.25)';
+        btnV.style.color = '#064e3b';
+      }else{
+        btnF.style.background = 'linear-gradient(180deg,#ecfdf5,#bbf7d0)';
+        btnF.style.borderColor = 'rgba(22,163,74,0.25)';
+        btnF.style.color = '#064e3b';
+      }
+    }
+
+    feedback.style.display = 'block';
+    feedback.textContent = isCorrect ? '✅ Correto' : '❌ Incorreto';
+
+    explain.style.display = 'block';
+    explain.innerHTML = '<strong>Explicação:</strong> ' + q.explanation;
+
+    source.style.display = 'block';
+
+    setTimeout(()=>{
+      explain.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 120);
+  }
+
+  btnV.addEventListener('click', ()=>handleClick(true));
+  btnF.addEventListener('click', ()=>handleClick(false));
+
+  choices.appendChild(btnV);
+  choices.appendChild(btnF);
+  body.appendChild(stmt);
+  body.appendChild(choices);
+  body.appendChild(feedback);
+  body.appendChild(explain);
+  body.appendChild(source);
+
+  card.appendChild(num);
+  card.appendChild(body);
+
+  return card;
+}
+
+questions.forEach(q => container.appendChild(createCard(q)));
+
+document.getElementById('revealAll').addEventListener('click', ()=>{
+  questions.forEach((q, idx)=>{
+    const card = container.children[idx];
+    const btnV = card.querySelectorAll('.btn')[0];
+    const btnF = card.querySelectorAll('.btn')[1];
+    if(!btnV.disabled){
+      if(q.answer){ btnV.click(); } else { btnF.click(); }
+    }
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
